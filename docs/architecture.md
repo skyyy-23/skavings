@@ -1,0 +1,102 @@
+# Skavings architecture
+
+## Overview
+
+Skavings uses a split architecture:
+
+- `back-end/` is a Laravel REST API.
+- `front-end/` is a React single-page application.
+- Both live in one Git repository and communicate over HTTP.
+
+The frontend never talks to MySQL directly. All persistence goes through the Laravel API.
+
+```
+Browser (React + Vite)
+        |
+        |  Axios  ->  VITE_API_BASE_URL
+        v
+Laravel API  /api/v1
+        |
+        v
+MariaDB / MySQL  (database: skavings)
+```
+
+## Phase 1 boundaries
+
+Phase 1 establishes the project foundation only:
+
+- Laravel application bootstrap
+- MySQL connection through environment variables
+- Versioned API prefix `/api/v1`
+- Public health-check endpoint
+- React application shell
+- Frontend health-status display
+
+The following are out of scope until later milestones:
+
+- Authentication
+- Accounts, transactions, budgets, savings goals
+- Debt management
+- Financial analytics
+- Notifications
+- AI assistance (`ai-agent/` remains empty)
+
+## Backend
+
+Laravel 12 is the API framework. Controllers stay thin. The health check lives in `HealthController` and uses Laravel's database connection rather than hardcoded credentials.
+
+### API versioning
+
+All application endpoints are mounted under `/api/v1`. Versioning from the first milestone keeps later auth and finance routes from breaking existing clients.
+
+Current endpoints:
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/api/v1/health` | Reports API and database availability |
+
+### Authentication
+
+Laravel Sanctum is installed so token authentication can be added later. Phase 1 does not expose login, registration, or protected routes.
+
+### Configuration
+
+Database credentials, application URL, and the allowed frontend origin come from environment variables. `.env` is local-only. `.env.example` documents the required keys.
+
+CORS reads the frontend origin from `FRONTEND_URL`.
+
+## Frontend
+
+The React app is a Vite + TypeScript SPA.
+
+- React Router owns client-side routes.
+- A shared Axios instance reads `VITE_API_BASE_URL`.
+- `AppLayout` provides the reusable shell: header, navigation, and main content.
+- The home page is a landing/dashboard shell. It calls the health endpoint and shows whether the API is reachable.
+
+Brand tokens:
+
+| Token | Value |
+| --- | --- |
+| Primary | `#102B36` |
+| Accent | `#36B887` |
+| Background | `#F7F9F8` |
+| Surface | `#FFFFFF` |
+| Font | Inter |
+
+## Local runtime
+
+| Service | Default URL |
+| --- | --- |
+| Laravel API | `http://localhost:8000` |
+| React app | `http://localhost:5173` |
+| MySQL | `127.0.0.1:3306` |
+
+On this workstation, Artisan and Composer must run with XAMPP PHP 8.2 because PATH PHP is 8.0.
+
+## Design principles
+
+- Keep backend and frontend independently runnable.
+- Prefer Laravel and React conventions over custom frameworks.
+- Add abstractions only when a real domain needs them.
+- Do not commit secrets or `.env` files.
