@@ -37,7 +37,7 @@ The app listens on [http://localhost:5173](http://localhost:5173).
 
 ## 3. Verify
 
-With the backend running, open [http://localhost:5173/register](http://localhost:5173/register), create an account, refresh the dashboard, then log out. Use `localhost` for both apps so session cookies are shared.
+With the backend running, open [http://localhost:5173/register](http://localhost:5173/register), create a login, then add a financial account and an income or expense transaction. Refresh the dashboard and log out. Use `localhost` for both apps so session cookies are shared.
 
 Useful checks:
 

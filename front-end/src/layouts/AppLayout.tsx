@@ -1,12 +1,21 @@
 import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, LogOut, PiggyBank, Wallet } from 'lucide-react'
+import {
+  ArrowLeftRight,
+  LayoutDashboard,
+  LogOut,
+  PiggyBank,
+  Tags,
+  Wallet,
+} from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/components/ui/button'
 
 const navItems = [
   { label: 'Overview', to: '/', icon: LayoutDashboard, enabled: true },
-  { label: 'Accounts', icon: Wallet, enabled: false },
+  { label: 'Accounts', to: '/accounts', icon: Wallet, enabled: true },
+  { label: 'Categories', to: '/categories', icon: Tags, enabled: true },
+  { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight, enabled: true },
   { label: 'Savings', icon: PiggyBank, enabled: false },
 ]
 
@@ -62,6 +71,7 @@ export function AppLayout() {
                   <Button key={item.label} variant="ghost" size="sm" asChild>
                     <NavLink
                       to={item.to}
+                      end={item.to === '/'}
                       className={({ isActive }) =>
                         isActive ? 'bg-accent text-brand' : undefined
                       }

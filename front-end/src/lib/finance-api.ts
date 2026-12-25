@@ -1,0 +1,122 @@
+import { api, ensureCsrfCookie } from '@/lib/api'
+import type {
+  Account,
+  AccountPayload,
+  Category,
+  CategoryPayload,
+  CategoryType,
+  PaginatedResponse,
+  Transaction,
+  TransactionFilters,
+  TransactionPayload,
+} from '@/types/finance'
+
+export async function listAccounts(includeArchived = false): Promise<Account[]> {
+  const response = await api.get<{ data: Account[] }>('/accounts', {
+    params: includeArchived ? { include_archived: 1 } : undefined,
+  })
+
+  return response.data.data
+}
+
+export async function getAccount(id: number): Promise<Account> {
+  const response = await api.get<{ data: Account }>(`/accounts/${id}`)
+  return response.data.data
+}
+
+export async function createAccount(payload: AccountPayload): Promise<Account> {
+  await ensureCsrfCookie()
+  const response = await api.post<{ data: Account }>('/accounts', payload)
+  return response.data.data
+}
+
+export async function updateAccount(id: number, payload: Partial<AccountPayload>): Promise<Account> {
+  await ensureCsrfCookie()
+  const response = await api.put<{ data: Account }>(`/accounts/${id}`, payload)
+  return response.data.data
+}
+
+export async function archiveAccount(id: number): Promise<Account> {
+  await ensureCsrfCookie()
+  const response = await api.patch<{ data: Account }>(`/accounts/${id}/archive`)
+  return response.data.data
+}
+
+export async function listCategories(
+  type?: CategoryType,
+  includeArchived = false,
+): Promise<Category[]> {
+  const response = await api.get<{ data: Category[] }>('/categories', {
+    params: {
+      ...(type ? { type } : {}),
+      ...(includeArchived ? { include_archived: 1 } : {}),
+    },
+  })
+
+  return response.data.data
+}
+
+export async function createCategory(payload: CategoryPayload): Promise<Category> {
+  await ensureCsrfCookie()
+  const response = await api.post<{ data: Category }>('/categories', payload)
+  return response.data.data
+}
+
+export async function updateCategory(
+  id: number,
+  payload: Partial<Omit<CategoryPayload, 'type'>>,
+): Promise<Category> {
+  await ensureCsrfCookie()
+  const response = await api.put<{ data: Category }>(`/categories/${id}`, payload)
+  return response.data.data
+}
+
+export async function archiveCategory(id: number): Promise<Category> {
+  await ensureCsrfCookie()
+  const response = await api.patch<{ data: Category }>(`/categories/${id}/archive`)
+  return response.data.data
+}
+
+export async function listTransactions(
+  filters: TransactionFilters = {},
+): Promise<PaginatedResponse<Transaction>> {
+  const response = await api.get<PaginatedResponse<Transaction>>('/transactions', {
+    params: {
+      type: filters.type || undefined,
+      account_id: filters.account_id || undefined,
+      category_id: filters.category_id || undefined,
+      date_from: filters.date_from || undefined,
+      date_to: filters.date_to || undefined,
+      search: filters.search || undefined,
+      sort: filters.sort ?? 'desc',
+      page: filters.page ?? 1,
+    },
+  })
+
+  return response.data
+}
+
+export async function getTransaction(id: number): Promise<Transaction> {
+  const response = await api.get<{ data: Transaction }>(`/transactions/${id}`)
+  return response.data.data
+}
+
+export async function createTransaction(payload: TransactionPayload): Promise<Transaction> {
+  await ensureCsrfCookie()
+  const response = await api.post<{ data: Transaction }>('/transactions', payload)
+  return response.data.data
+}
+
+export async function updateTransaction(
+  id: number,
+  payload: Partial<TransactionPayload>,
+): Promise<Transaction> {
+  await ensureCsrfCookie()
+  const response = await api.put<{ data: Transaction }>(`/transactions/${id}`, payload)
+  return response.data.data
+}
+
+export async function deleteTransaction(id: number): Promise<void> {
+  await ensureCsrfCookie()
+  await api.delete(`/transactions/${id}`)
+}

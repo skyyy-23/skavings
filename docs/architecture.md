@@ -31,10 +31,11 @@ The application currently includes:
 - Public health-check endpoint
 - Sanctum cookie-based SPA authentication
 - React application shell with login, registration, and protected routes
+- Accounts, categories, and income or expense transactions
 
 The following are out of scope until later milestones:
 
-- Accounts, transactions, budgets, savings goals
+- Transfers, budgets, and savings goals
 - Debt management
 - Financial analytics
 - Notifications
@@ -42,7 +43,7 @@ The following are out of scope until later milestones:
 
 ## Backend
 
-Laravel 12 is the API framework. Controllers stay thin. The health check lives in `HealthController` and uses Laravel's database connection rather than hardcoded credentials.
+Laravel 12 is the API framework. Controllers stay thin. The health check lives in `HealthController` and uses Laravel's database connection rather than hardcoded credentials. Account balances are calculated by `AccountBalanceService`. See [finance.md](finance.md).
 
 ### API versioning
 
@@ -57,6 +58,14 @@ Current endpoints:
 | POST | `/api/v1/login` | Authenticates a user and starts a session |
 | GET | `/api/v1/me` | Returns the authenticated user |
 | POST | `/api/v1/logout` | Invalidates the authenticated session |
+| GET/POST | `/api/v1/accounts` | List or create accounts |
+| GET/PUT | `/api/v1/accounts/{account}` | View or update an account |
+| PATCH | `/api/v1/accounts/{account}/archive` | Archive an account |
+| GET/POST | `/api/v1/categories` | List or create categories |
+| PUT | `/api/v1/categories/{category}` | Update a custom category |
+| PATCH | `/api/v1/categories/{category}/archive` | Archive a custom category |
+| GET/POST | `/api/v1/transactions` | List or create transactions |
+| GET/PUT/DELETE | `/api/v1/transactions/{transaction}` | View, update, or delete a transaction |
 
 ### Authentication
 
@@ -76,7 +85,8 @@ The React app is a Vite + TypeScript SPA.
 - A shared Axios instance reads `VITE_API_BASE_URL`, sends credentials, and handles CSRF.
 - `AuthProvider` restores the session from `GET /api/v1/me`.
 - `AppLayout` provides the authenticated shell: header, navigation, user name, and logout.
-- The home page is the authenticated dashboard. It calls the health endpoint and shows whether the API is reachable.
+- The home page is the authenticated dashboard. It shows a short account summary and calls the health endpoint.
+- Accounts, Categories, and Transactions pages handle listing, forms, filters, and archive or delete confirmations.
 
 Brand tokens:
 

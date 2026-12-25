@@ -4,9 +4,16 @@ import { ProtectedRoute } from '@/components/ProtectedRoute'
 import { AuthProvider } from '@/context/AuthContext'
 import { AppLayout } from '@/layouts/AppLayout'
 import { AuthLayout } from '@/layouts/AuthLayout'
+import { AccountDetailPage } from '@/pages/AccountDetailPage'
+import { AccountFormPage } from '@/pages/AccountFormPage'
+import { AccountsPage } from '@/pages/AccountsPage'
+import { CategoriesPage } from '@/pages/CategoriesPage'
 import { HomePage } from '@/pages/HomePage'
 import { LoginPage } from '@/pages/LoginPage'
 import { RegisterPage } from '@/pages/RegisterPage'
+import { TransactionDetailPage } from '@/pages/TransactionDetailPage'
+import { TransactionFormPage } from '@/pages/TransactionFormPage'
+import { TransactionsPage } from '@/pages/TransactionsPage'
 
 export default function App() {
   return (
@@ -23,6 +30,15 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route path="/" element={<HomePage />} />
+              <Route path="/accounts" element={<AccountsPage />} />
+              <Route path="/accounts/new" element={<AccountFormPage />} />
+              <Route path="/accounts/:id" element={<AccountDetailPage />} />
+              <Route path="/accounts/:id/edit" element={<AccountFormPage />} />
+              <Route path="/categories" element={<CategoriesPage />} />
+              <Route path="/transactions" element={<TransactionsPage />} />
+              <Route path="/transactions/new" element={<TransactionFormPage />} />
+              <Route path="/transactions/:id" element={<TransactionDetailPage />} />
+              <Route path="/transactions/:id/edit" element={<TransactionFormPage />} />
             </Route>
           </Route>
         </Routes>

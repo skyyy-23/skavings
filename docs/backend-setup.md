@@ -63,7 +63,7 @@ Never commit `.env`.
 ```powershell
 cd back-end
 C:\xampp\php\php.exe -c C:\xampp\php\php.ini C:\composer\composer.phar install
-C:\xampp\php\php.exe -c C:\xampp\php\php.ini artisan migrate
+C:\xampp\php\php.exe -c C:\xampp\php\php.ini artisan migrate --seed
 ```
 
 If Composer is already on PATH and bound to PHP 8.2, `composer install` is equivalent. On this machine, invoke Composer through XAMPP PHP.

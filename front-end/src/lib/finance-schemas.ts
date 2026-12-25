@@ -1,0 +1,39 @@
+import { z } from 'zod'
+
+const moneyPattern = /^-?\d+(\.\d{1,2})?$/
+const positiveMoneyPattern = /^\d+(\.\d{1,2})?$/
+
+export const accountSchema = z.object({
+  name: z.string().min(1, 'Name is required.').max(255),
+  type: z.enum(['cash', 'bank', 'ewallet', 'other']),
+  opening_balance: z
+    .string()
+    .min(1, 'Opening balance is required.')
+    .regex(moneyPattern, 'Enter a valid amount with up to 2 decimal places.'),
+  currency: z.string().length(3, 'Currency must be a 3-letter code.'),
+  description: z.string().max(1000).optional(),
+})
+
+export const categorySchema = z.object({
+  name: z.string().min(1, 'Name is required.').max(255),
+  type: z.enum(['income', 'expense']),
+  icon: z.string().max(50).optional(),
+  color: z.string().max(20).optional(),
+})
+
+export const transactionSchema = z.object({
+  type: z.enum(['income', 'expense']),
+  account_id: z.string().min(1, 'Select an account.'),
+  category_id: z.string().min(1, 'Select a category.'),
+  amount: z
+    .string()
+    .min(1, 'Amount is required.')
+    .regex(positiveMoneyPattern, 'Enter an amount greater than zero.')
+    .refine((value) => Number.parseFloat(value) > 0, 'Amount must be greater than zero.'),
+  description: z.string().max(255).optional(),
+  transaction_date: z.string().min(1, 'Date is required.'),
+})
+
+export type AccountFormValues = z.infer<typeof accountSchema>
+export type CategoryFormValues = z.infer<typeof categorySchema>
+export type TransactionFormValues = z.infer<typeof transactionSchema>
