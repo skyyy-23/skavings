@@ -1,8 +1,8 @@
 # Skavings
 
-Skavings is a personal finance management application. This repository currently contains the Phase 1 project foundation: a Laravel REST API, a React frontend shell, and local MySQL connectivity.
+Skavings is a personal finance management application. The current milestone includes the project foundation and cookie-based authentication.
 
-Authentication, accounts, transactions, budgets, savings goals, analytics, notifications, debt management, and AI assistance are planned for later milestones.
+Accounts, transactions, budgets, savings goals, analytics, notifications, debt management, and AI assistance are planned for later milestones.
 
 ## Repository layout
 
@@ -19,9 +19,9 @@ The backend and frontend are separate applications that share one Git repository
 
 ## Stack
 
-**Backend:** Laravel 12, PHP 8.2, MariaDB/MySQL, Laravel Sanctum (installed, unused until the authentication milestone), REST API under `/api/v1`
+**Backend:** Laravel 12, PHP 8.2, MariaDB/MySQL, Laravel Sanctum SPA authentication, REST API under `/api/v1`
 
-**Frontend:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router, Axios, Lucide React
+**Frontend:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router, Axios, React Hook Form, Zod, Lucide React
 
 ## Prerequisites
 
@@ -60,12 +60,15 @@ npm run dev
 - Health check: [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health)
 - Frontend: [http://localhost:5173](http://localhost:5173)
 
+Use `localhost` for both apps so Sanctum session cookies are shared across ports.
+
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Authentication](docs/authentication.md)
 - [Backend setup](docs/backend-setup.md)
 - [Frontend setup](docs/frontend-setup.md)
 
 ## Current scope
 
-Phase 1 delivers a working Laravel API, a working React shell, a MySQL connection, a health-check endpoint, and frontend-to-backend communication. Later product features are intentionally not implemented yet.
+Phase 2 delivers registration, login, logout, session persistence, and protected routes. Later product features are intentionally not implemented yet.

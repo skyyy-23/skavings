@@ -21,20 +21,19 @@ Laravel API  /api/v1
 MariaDB / MySQL  (database: skavings)
 ```
 
-## Phase 1 boundaries
+## Current boundaries
 
-Phase 1 establishes the project foundation only:
+The application currently includes:
 
 - Laravel application bootstrap
 - MySQL connection through environment variables
 - Versioned API prefix `/api/v1`
 - Public health-check endpoint
-- React application shell
-- Frontend health-status display
+- Sanctum cookie-based SPA authentication
+- React application shell with login, registration, and protected routes
 
 The following are out of scope until later milestones:
 
-- Authentication
 - Accounts, transactions, budgets, savings goals
 - Debt management
 - Financial analytics
@@ -54,10 +53,14 @@ Current endpoints:
 | Method | Path | Purpose |
 | --- | --- | --- |
 | GET | `/api/v1/health` | Reports API and database availability |
+| POST | `/api/v1/register` | Creates a user and starts a session |
+| POST | `/api/v1/login` | Authenticates a user and starts a session |
+| GET | `/api/v1/me` | Returns the authenticated user |
+| POST | `/api/v1/logout` | Invalidates the authenticated session |
 
 ### Authentication
 
-Laravel Sanctum is installed so token authentication can be added later. Phase 1 does not expose login, registration, or protected routes.
+Laravel Sanctum authenticates the first-party SPA with session cookies and CSRF protection. See [authentication.md](authentication.md).
 
 ### Configuration
 
@@ -69,10 +72,11 @@ CORS reads the frontend origin from `FRONTEND_URL`.
 
 The React app is a Vite + TypeScript SPA.
 
-- React Router owns client-side routes.
-- A shared Axios instance reads `VITE_API_BASE_URL`.
-- `AppLayout` provides the reusable shell: header, navigation, and main content.
-- The home page is a landing/dashboard shell. It calls the health endpoint and shows whether the API is reachable.
+- React Router owns client-side routes, including guest and protected routes.
+- A shared Axios instance reads `VITE_API_BASE_URL`, sends credentials, and handles CSRF.
+- `AuthProvider` restores the session from `GET /api/v1/me`.
+- `AppLayout` provides the authenticated shell: header, navigation, user name, and logout.
+- The home page is the authenticated dashboard. It calls the health endpoint and shows whether the API is reachable.
 
 Brand tokens:
 

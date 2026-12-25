@@ -105,8 +105,10 @@ See `back-end/.env.example`. Important keys:
 | `APP_KEY` | Laravel encryption key |
 | `APP_URL` | Backend base URL |
 | `FRONTEND_URL` | Allowed CORS origin for the React app |
+| `SANCTUM_STATEFUL_DOMAINS` | Frontend hosts that receive SPA session cookies |
+| `SESSION_SECURE_COOKIE` | `false` locally, `true` in HTTPS production |
 | `DB_*` | MySQL connection settings |
 
 ## Sanctum
 
-Sanctum is installed for the later authentication milestone. No authentication routes are enabled in Phase 1.
+Sanctum SPA authentication is enabled. See [authentication.md](authentication.md) for the cookie/CSRF flow and endpoint list.

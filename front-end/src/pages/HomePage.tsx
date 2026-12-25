@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { useAuth } from '@/context/AuthContext'
 
 const foundationItems = [
   {
@@ -25,18 +26,20 @@ const foundationItems = [
 ]
 
 export function HomePage() {
+  const { user } = useAuth()
+
   return (
     <div className="space-y-8">
       <section className="overflow-hidden rounded-2xl bg-brand px-6 py-8 text-white sm:px-8">
         <Badge className="mb-4 bg-brand-accent text-brand hover:bg-brand-accent">
-          Phase 1 foundation
+          Phase 2 authentication
         </Badge>
         <h1 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-          A calm place to manage personal finances.
+          Welcome back{user ? `, ${user.name}` : ''}.
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-white/80 sm:text-base">
-          Skavings is being built incrementally. This shell confirms the application
-          foundation before authentication, accounts, and money movement are added.
+          You are signed in as {user?.email}. Account, transaction, and savings tools
+          will be added in later milestones.
         </p>
       </section>
 
@@ -63,8 +66,8 @@ export function HomePage() {
         <CardContent className="grid gap-3 sm:grid-cols-2">
           <UpcomingItem
             icon={ShieldCheck}
-            title="Authentication"
-            description="Sanctum is installed and will protect API routes in a later phase."
+            title="Session security"
+            description="Authentication uses Sanctum cookies and CSRF protection. Tokens are not stored in the browser."
           />
           <UpcomingItem
             icon={Sparkles}

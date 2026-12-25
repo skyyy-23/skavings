@@ -1,5 +1,7 @@
-import { NavLink, Outlet } from 'react-router-dom'
-import { LayoutDashboard, PiggyBank, Wallet } from 'lucide-react'
+import { useState } from 'react'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { LayoutDashboard, LogOut, PiggyBank, Wallet } from 'lucide-react'
+import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/components/ui/button'
 
 const navItems = [
@@ -9,6 +11,21 @@ const navItems = [
 ]
 
 export function AppLayout() {
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true)
+
+    try {
+      await logout()
+      navigate('/login', { replace: true })
+    } finally {
+      setIsLoggingOut(false)
+    }
+  }
+
   return (
     <div className="min-h-svh bg-background">
       <header className="border-b border-border bg-card">
@@ -19,42 +36,48 @@ export function AppLayout() {
             </div>
             <div>
               <p className="text-base font-semibold tracking-tight text-brand">Skavings</p>
-              <p className="text-xs text-muted-foreground">Personal finance foundation</p>
+              <p className="text-xs text-muted-foreground">{user?.name ?? 'Personal finance'}</p>
             </div>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-2">
-            {navItems.map((item) => {
-              const Icon = item.icon
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <nav className="flex flex-wrap items-center gap-2">
+              {navItems.map((item) => {
+                const Icon = item.icon
 
-              if (!item.enabled || !item.to) {
+                if (!item.enabled || !item.to) {
+                  return (
+                    <span
+                      key={item.label}
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted-foreground"
+                    >
+                      <Icon className="size-4" />
+                      {item.label}
+                      <span className="text-[10px] uppercase tracking-wide">Soon</span>
+                    </span>
+                  )
+                }
+
                 return (
-                  <span
-                    key={item.label}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted-foreground"
-                  >
-                    <Icon className="size-4" />
-                    {item.label}
-                    <span className="text-[10px] uppercase tracking-wide">Soon</span>
-                  </span>
+                  <Button key={item.label} variant="ghost" size="sm" asChild>
+                    <NavLink
+                      to={item.to}
+                      className={({ isActive }) =>
+                        isActive ? 'bg-accent text-brand' : undefined
+                      }
+                    >
+                      <Icon className="size-4" />
+                      {item.label}
+                    </NavLink>
+                  </Button>
                 )
-              }
-
-              return (
-                <Button key={item.label} variant="ghost" size="sm" asChild>
-                  <NavLink
-                    to={item.to}
-                    className={({ isActive }) =>
-                      isActive ? 'bg-accent text-brand' : undefined
-                    }
-                  >
-                    <Icon className="size-4" />
-                    {item.label}
-                  </NavLink>
-                </Button>
-              )
-            })}
-          </nav>
+              })}
+            </nav>
+            <Button variant="outline" size="sm" onClick={() => void handleLogout()} disabled={isLoggingOut}>
+              <LogOut className="size-4" />
+              {isLoggingOut ? 'Signing out...' : 'Logout'}
+            </Button>
+          </div>
         </div>
       </header>
 
