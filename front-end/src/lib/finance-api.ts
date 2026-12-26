@@ -3,6 +3,10 @@ import type { DashboardOverview, DashboardQuery } from '@/types/dashboard'
 import type {
   Account,
   AccountPayload,
+  Budget,
+  BudgetOverview,
+  BudgetPayload,
+  BudgetQuery,
   Category,
   CategoryPayload,
   CategoryType,
@@ -132,4 +136,43 @@ export async function getDashboardOverview(query: DashboardQuery): Promise<Dashb
   })
 
   return response.data.data
+}
+
+export async function listBudgets(query: BudgetQuery = {}): Promise<Budget[]> {
+  const response = await api.get<{ data: Budget[] }>('/budgets', {
+    params: {
+      month: query.month,
+      year: query.year,
+    },
+  })
+
+  return response.data.data
+}
+
+export async function getBudgetOverview(query: BudgetQuery = {}): Promise<BudgetOverview> {
+  const response = await api.get<{ data: BudgetOverview }>('/budgets/overview', {
+    params: {
+      month: query.month,
+      year: query.year,
+    },
+  })
+
+  return response.data.data
+}
+
+export async function createBudget(payload: BudgetPayload): Promise<Budget> {
+  await ensureCsrfCookie()
+  const response = await api.post<{ data: Budget }>('/budgets', payload)
+  return response.data.data
+}
+
+export async function updateBudget(id: number, payload: Partial<BudgetPayload>): Promise<Budget> {
+  await ensureCsrfCookie()
+  const response = await api.put<{ data: Budget }>(`/budgets/${id}`, payload)
+  return response.data.data
+}
+
+export async function deleteBudget(id: number): Promise<void> {
+  await ensureCsrfCookie()
+  await api.delete(`/budgets/${id}`)
 }

@@ -99,3 +99,52 @@ export type TransactionFilters = {
   sort?: 'asc' | 'desc'
   page?: number
 }
+
+export type BudgetStatus = 'normal' | 'warning' | 'over_budget'
+
+export type Budget = {
+  id: number
+  category_id: number
+  amount: string
+  month: number
+  year: number
+  spent: string
+  remaining: string
+  percentage_used: string
+  status: BudgetStatus
+  category?: {
+    id: number
+    name: string
+    type: CategoryType
+    icon: string | null
+    color: string | null
+    is_active: boolean
+    is_system: boolean
+  }
+  created_at: string
+  updated_at: string
+}
+
+export type BudgetOverview = {
+  month: number
+  year: number
+  timezone: string
+  total_budget: string
+  total_spent: string
+  total_remaining: string
+  categories_over_budget: number
+  percentage_used: string
+  budgets: Budget[]
+}
+
+export type BudgetPayload = {
+  category_id: number
+  amount: string
+  month: number
+  year: number
+}
+
+export type BudgetQuery = {
+  month?: number
+  year?: number
+}

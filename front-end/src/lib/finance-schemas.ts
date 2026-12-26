@@ -34,6 +34,18 @@ export const transactionSchema = z.object({
   transaction_date: z.string().min(1, 'Date is required.'),
 })
 
+export const budgetSchema = z.object({
+  category_id: z.string().min(1, 'Select an expense category.'),
+  amount: z
+    .string()
+    .min(1, 'Amount is required.')
+    .regex(positiveMoneyPattern, 'Enter an amount greater than zero.')
+    .refine((value) => Number.parseFloat(value) > 0, 'Amount must be greater than zero.'),
+  month: z.string().min(1, 'Select a month.'),
+  year: z.string().min(1, 'Select a year.'),
+})
+
 export type AccountFormValues = z.infer<typeof accountSchema>
 export type CategoryFormValues = z.infer<typeof categorySchema>
 export type TransactionFormValues = z.infer<typeof transactionSchema>
+export type BudgetFormValues = z.infer<typeof budgetSchema>

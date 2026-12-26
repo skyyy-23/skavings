@@ -2,7 +2,7 @@
 
 Phase 4 adds an authenticated dashboard. Totals, charts, account balances, and recent transactions come from the API. The frontend does not calculate authoritative financial figures.
 
-Budgets, savings goals, debt, transfers, notifications, forecasting, and AI insights remain out of scope.
+The dashboard also shows a compact current-month budget summary. Savings goals, debt, transfers, notifications, forecasting, and AI insights remain out of scope.
 
 ## Endpoint
 
@@ -93,5 +93,6 @@ The authenticated home route `/` renders the dashboard. It shows:
 5. Expense category breakdown
 6. Account overview with links to existing account pages
 7. Recent transactions with a link to the full transactions list
+8. Current-month budget summary with a link to the budgets page
 
 Charts use Recharts and plot the API series. Loading, empty, and error states are handled on the page.

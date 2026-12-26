@@ -6,6 +6,7 @@ import {
   LogOut,
   PiggyBank,
   Tags,
+  Target,
   Wallet,
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
@@ -17,6 +18,7 @@ const navItems = [
   { label: 'Accounts', to: '/accounts', icon: Wallet, enabled: true },
   { label: 'Categories', to: '/categories', icon: Tags, enabled: true },
   { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight, enabled: true },
+  { label: 'Budgets', to: '/budgets', icon: Target, enabled: true },
   { label: 'Savings', icon: PiggyBank, enabled: false },
 ]
 

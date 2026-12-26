@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AccountOverview } from '@/components/dashboard/AccountOverview'
 import { CashFlowChart } from '@/components/dashboard/CashFlowChart'
+import { DashboardBudgetOverview } from '@/components/dashboard/DashboardBudgetOverview'
 import { DashboardDateFilter } from '@/components/dashboard/DashboardDateFilter'
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader'
 import { DashboardSkeleton } from '@/components/dashboard/DashboardSkeleton'
@@ -108,6 +109,8 @@ export function DashboardPage() {
             <CashFlowChart data={overview.income_expense_trend} />
             <ExpenseBreakdownChart data={overview.expense_breakdown} />
           </section>
+
+          <DashboardBudgetOverview />
 
           <section className="grid gap-4 xl:grid-cols-2">
             <AccountOverview accounts={overview.accounts} />

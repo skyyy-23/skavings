@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HealthController;
@@ -34,4 +35,11 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/transactions/{transaction}', [TransactionController::class, 'show']);
     Route::put('/transactions/{transaction}', [TransactionController::class, 'update']);
     Route::delete('/transactions/{transaction}', [TransactionController::class, 'destroy']);
+
+    Route::get('/budgets/overview', [BudgetController::class, 'overview']);
+    Route::get('/budgets', [BudgetController::class, 'index']);
+    Route::post('/budgets', [BudgetController::class, 'store']);
+    Route::get('/budgets/{budget}', [BudgetController::class, 'show']);
+    Route::put('/budgets/{budget}', [BudgetController::class, 'update']);
+    Route::delete('/budgets/{budget}', [BudgetController::class, 'destroy']);
 });
