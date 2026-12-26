@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useAuth } from '@/context/AuthContext'
 import { getApiErrorMessage, getApiFieldErrors } from '@/lib/auth-errors'
 import { loginSchema, type LoginFormValues } from '@/lib/auth-schemas'
+import { BrandLogo } from '@/components/BrandLogo'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -59,42 +60,45 @@ export function LoginPage() {
   })
 
   return (
-    <Card className="w-full max-w-md">
-      <CardHeader>
-        <CardTitle>Sign in</CardTitle>
-        <CardDescription>Use your Skavings account to continue.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form className="space-y-4" onSubmit={onSubmit} noValidate>
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" autoComplete="email" {...register('email')} />
-            {errors.email ? <p className="text-sm text-destructive">{errors.email.message}</p> : null}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              {...register('password')}
-            />
-            {errors.password ? (
-              <p className="text-sm text-destructive">{errors.password.message}</p>
-            ) : null}
-          </div>
-          {formError ? <p className="text-sm text-destructive">{formError}</p> : null}
-          <Button className="w-full" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Signing in...' : 'Sign in'}
-          </Button>
-        </form>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Need an account?{' '}
-          <Link to="/register" className="font-medium text-brand underline-offset-4 hover:underline">
-            Create one
-          </Link>
-        </p>
-      </CardContent>
-    </Card>
+    <div className="flex w-full max-w-md flex-col items-center gap-6">
+      <BrandLogo variant="full" />
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle>Sign in</CardTitle>
+          <CardDescription>Use your Skavings account to continue.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-4" onSubmit={onSubmit} noValidate>
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input id="email" type="email" autoComplete="email" {...register('email')} />
+              {errors.email ? <p className="text-sm text-destructive">{errors.email.message}</p> : null}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                autoComplete="current-password"
+                {...register('password')}
+              />
+              {errors.password ? (
+                <p className="text-sm text-destructive">{errors.password.message}</p>
+              ) : null}
+            </div>
+            {formError ? <p className="text-sm text-destructive">{formError}</p> : null}
+            <Button className="w-full" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Signing in...' : 'Sign in'}
+            </Button>
+          </form>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Need an account?{' '}
+            <Link to="/register" className="font-medium text-brand underline-offset-4 hover:underline">
+              Create one
+            </Link>
+          </p>
+        </CardContent>
+      </Card>
+    </div>
   )
 }

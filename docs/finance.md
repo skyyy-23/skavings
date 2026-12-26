@@ -1,6 +1,6 @@
 # Core financial management
 
-Phase 3 adds accounts, categories, and income or expense transactions. Transfers, budgets, savings goals, debt, analytics, notifications, and AI remain out of scope.
+Phase 3 adds accounts, categories, and income or expense transactions. Phase 4 adds the dashboard overview documented in [dashboard.md](dashboard.md). Transfers, budgets, savings goals, debt, notifications, and AI remain out of scope.
 
 ## Balance rule
 

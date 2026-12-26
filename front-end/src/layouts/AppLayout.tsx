@@ -9,6 +9,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
+import { BrandLogo } from '@/components/BrandLogo'
 import { Button } from '@/components/ui/button'
 
 const navItems = [
@@ -40,9 +41,7 @@ export function AppLayout() {
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-brand text-sm font-semibold text-white">
-              S
-            </div>
+            <BrandLogo />
             <div>
               <p className="text-base font-semibold tracking-tight text-brand">Skavings</p>
               <p className="text-xs text-muted-foreground">{user?.name ?? 'Personal finance'}</p>
@@ -83,7 +82,7 @@ export function AppLayout() {
                 )
               })}
             </nav>
-            <Button variant="outline" size="sm" onClick={() => void handleLogout()} disabled={isLoggingOut}>
+            <Button variant="danger" size="sm" onClick={() => void handleLogout()} disabled={isLoggingOut}>
               <LogOut className="size-4" />
               {isLoggingOut ? 'Signing out...' : 'Logout'}
             </Button>

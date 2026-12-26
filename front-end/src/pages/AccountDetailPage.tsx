@@ -60,7 +60,7 @@ export function AccountDetailPage() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-semibold tracking-tight text-brand">{account.name}</h1>
-            <Badge variant={account.is_active ? 'secondary' : 'outline'}>
+            <Badge variant={account.is_active ? 'success' : 'danger'}>
               {account.is_active ? 'Active' : 'Archived'}
             </Badge>
           </div>
@@ -74,7 +74,7 @@ export function AccountDetailPage() {
             <Link to={`/transactions?account_id=${account.id}`}>View transactions</Link>
           </Button>
           {account.is_active ? (
-            <Button variant="destructive" onClick={() => setConfirmOpen(true)}>
+            <Button variant="danger" onClick={() => setConfirmOpen(true)}>
               Archive
             </Button>
           ) : null}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { deleteTransaction, getTransaction } from '@/lib/finance-api'
 import { getApiErrorMessage } from '@/lib/auth-errors'
-import { formatMoney } from '@/lib/money'
+import { formatMoney, transactionAmountClass } from '@/lib/money'
 import type { Transaction } from '@/types/finance'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { ErrorState, LoadingState } from '@/components/PageState'
@@ -64,7 +64,7 @@ export function TransactionDetailPage() {
             <h1 className="text-2xl font-semibold tracking-tight text-brand">
               {transaction.description || 'Transaction'}
             </h1>
-            <Badge variant={transaction.type === 'income' ? 'secondary' : 'outline'}>
+            <Badge variant={transaction.type === 'income' ? 'success' : 'danger'}>
               {transaction.type}
             </Badge>
           </div>
@@ -84,7 +84,7 @@ export function TransactionDetailPage() {
         <Card>
           <CardHeader>
             <CardDescription>Amount</CardDescription>
-            <CardTitle className="text-2xl">
+            <CardTitle className={`text-2xl ${transactionAmountClass(transaction.type)}`}>
               {formatMoney(transaction.amount, transaction.account?.currency ?? 'PHP')}
             </CardTitle>
           </CardHeader>

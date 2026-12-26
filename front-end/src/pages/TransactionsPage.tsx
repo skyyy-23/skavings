@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Plus } from 'lucide-react'
 import { listAccounts, listCategories, listTransactions } from '@/lib/finance-api'
 import { getApiErrorMessage } from '@/lib/auth-errors'
-import { formatMoney } from '@/lib/money'
+import { formatMoney, transactionAmountClass } from '@/lib/money'
 import type { Account, Category, Transaction, TransactionFilters } from '@/types/finance'
 import { EmptyState, ErrorState, LoadingState } from '@/components/PageState'
 import { Badge } from '@/components/ui/badge'
@@ -212,7 +212,7 @@ export function TransactionsPage() {
                   <p className="font-medium text-brand">
                     {transaction.description || transaction.category?.name || 'Transaction'}
                   </p>
-                  <Badge variant={transaction.type === 'income' ? 'secondary' : 'outline'}>
+                  <Badge variant={transaction.type === 'income' ? 'success' : 'danger'}>
                     {transaction.type}
                   </Badge>
                 </div>
@@ -221,7 +221,7 @@ export function TransactionsPage() {
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <p className={`font-semibold ${transaction.type === 'income' ? 'text-brand-accent' : 'text-brand'}`}>
+                <p className={`font-semibold ${transactionAmountClass(transaction.type)}`}>
                   {transaction.type === 'income' ? '+' : '-'}
                   {formatMoney(transaction.amount, transaction.account?.currency ?? 'PHP')}
                 </p>
