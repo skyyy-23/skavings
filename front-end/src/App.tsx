@@ -8,7 +8,7 @@ import { AccountDetailPage } from '@/pages/AccountDetailPage'
 import { AccountFormPage } from '@/pages/AccountFormPage'
 import { AccountsPage } from '@/pages/AccountsPage'
 import { CategoriesPage } from '@/pages/CategoriesPage'
-import { HomePage } from '@/pages/HomePage'
+import { DashboardPage } from '@/pages/DashboardPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { RegisterPage } from '@/pages/RegisterPage'
 import { TransactionDetailPage } from '@/pages/TransactionDetailPage'
@@ -29,7 +29,7 @@ export default function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<DashboardPage />} />
               <Route path="/accounts" element={<AccountsPage />} />
               <Route path="/accounts/new" element={<AccountFormPage />} />
               <Route path="/accounts/:id" element={<AccountDetailPage />} />

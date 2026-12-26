@@ -32,18 +32,18 @@ The application currently includes:
 - Sanctum cookie-based SPA authentication
 - React application shell with login, registration, and protected routes
 - Accounts, categories, and income or expense transactions
+- Dashboard overview with period filters, charts, account balances, and recent transactions
 
 The following are out of scope until later milestones:
 
 - Transfers, budgets, and savings goals
 - Debt management
-- Financial analytics
 - Notifications
 - AI assistance (`ai-agent/` remains empty)
 
 ## Backend
 
-Laravel 12 is the API framework. Controllers stay thin. The health check lives in `HealthController` and uses Laravel's database connection rather than hardcoded credentials. Account balances are calculated by `AccountBalanceService`. See [finance.md](finance.md).
+Laravel 12 is the API framework. Controllers stay thin. The health check lives in `HealthController` and uses Laravel's database connection rather than hardcoded credentials. Account balances are calculated by `AccountBalanceService`. Dashboard totals are aggregated by `DashboardService`. See [finance.md](finance.md) and [dashboard.md](dashboard.md).
 
 ### API versioning
 
@@ -66,6 +66,7 @@ Current endpoints:
 | PATCH | `/api/v1/categories/{category}/archive` | Archive a custom category |
 | GET/POST | `/api/v1/transactions` | List or create transactions |
 | GET/PUT/DELETE | `/api/v1/transactions/{transaction}` | View, update, or delete a transaction |
+| GET | `/api/v1/dashboard/overview` | Authenticated financial overview for a selected period |
 
 ### Authentication
 
@@ -85,7 +86,7 @@ The React app is a Vite + TypeScript SPA.
 - A shared Axios instance reads `VITE_API_BASE_URL`, sends credentials, and handles CSRF.
 - `AuthProvider` restores the session from `GET /api/v1/me`.
 - `AppLayout` provides the authenticated shell: header, navigation, user name, and logout.
-- The home page is the authenticated dashboard. It shows a short account summary and calls the health endpoint.
+- The home page is the authenticated dashboard. It loads `GET /api/v1/dashboard/overview` and renders summary cards, Recharts visualizations, accounts, and recent transactions.
 - Accounts, Categories, and Transactions pages handle listing, forms, filters, and archive or delete confirmations.
 
 Brand tokens:

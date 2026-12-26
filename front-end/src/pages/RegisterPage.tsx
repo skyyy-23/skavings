@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useAuth } from '@/context/AuthContext'
 import { getApiErrorMessage, getApiFieldErrors } from '@/lib/auth-errors'
 import { registerSchema, type RegisterFormValues } from '@/lib/auth-schemas'
+import { BrandLogo } from '@/components/BrandLogo'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -61,59 +62,62 @@ export function RegisterPage() {
   })
 
   return (
-    <Card className="w-full max-w-md">
-      <CardHeader>
-        <CardTitle>Create account</CardTitle>
-        <CardDescription>Start with a secure Skavings login.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form className="space-y-4" onSubmit={onSubmit} noValidate>
-          <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
-            <Input id="name" autoComplete="name" {...register('name')} />
-            {errors.name ? <p className="text-sm text-destructive">{errors.name.message}</p> : null}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" autoComplete="email" {...register('email')} />
-            {errors.email ? <p className="text-sm text-destructive">{errors.email.message}</p> : null}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              autoComplete="new-password"
-              {...register('password')}
-            />
-            {errors.password ? (
-              <p className="text-sm text-destructive">{errors.password.message}</p>
-            ) : null}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password_confirmation">Confirm password</Label>
-            <Input
-              id="password_confirmation"
-              type="password"
-              autoComplete="new-password"
-              {...register('password_confirmation')}
-            />
-            {errors.password_confirmation ? (
-              <p className="text-sm text-destructive">{errors.password_confirmation.message}</p>
-            ) : null}
-          </div>
-          {formError ? <p className="text-sm text-destructive">{formError}</p> : null}
-          <Button className="w-full" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Creating account...' : 'Create account'}
-          </Button>
-        </form>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Already have an account?{' '}
-          <Link to="/login" className="font-medium text-brand underline-offset-4 hover:underline">
-            Sign in
-          </Link>
-        </p>
-      </CardContent>
-    </Card>
+    <div className="flex w-full max-w-md flex-col items-center gap-6">
+      <BrandLogo variant="full" />
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle>Create account</CardTitle>
+          <CardDescription>Start with a secure Skavings login.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-4" onSubmit={onSubmit} noValidate>
+            <div className="space-y-2">
+              <Label htmlFor="name">Name</Label>
+              <Input id="name" autoComplete="name" {...register('name')} />
+              {errors.name ? <p className="text-sm text-destructive">{errors.name.message}</p> : null}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input id="email" type="email" autoComplete="email" {...register('email')} />
+              {errors.email ? <p className="text-sm text-destructive">{errors.email.message}</p> : null}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                autoComplete="new-password"
+                {...register('password')}
+              />
+              {errors.password ? (
+                <p className="text-sm text-destructive">{errors.password.message}</p>
+              ) : null}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password_confirmation">Confirm password</Label>
+              <Input
+                id="password_confirmation"
+                type="password"
+                autoComplete="new-password"
+                {...register('password_confirmation')}
+              />
+              {errors.password_confirmation ? (
+                <p className="text-sm text-destructive">{errors.password_confirmation.message}</p>
+              ) : null}
+            </div>
+            {formError ? <p className="text-sm text-destructive">{formError}</p> : null}
+            <Button className="w-full" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Creating account...' : 'Create account'}
+            </Button>
+          </form>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Already have an account?{' '}
+            <Link to="/login" className="font-medium text-brand underline-offset-4 hover:underline">
+              Sign in
+            </Link>
+          </p>
+        </CardContent>
+      </Card>
+    </div>
   )
 }

@@ -1,4 +1,5 @@
 import { api, ensureCsrfCookie } from '@/lib/api'
+import type { DashboardOverview, DashboardQuery } from '@/types/dashboard'
 import type {
   Account,
   AccountPayload,
@@ -119,4 +120,16 @@ export async function updateTransaction(
 export async function deleteTransaction(id: number): Promise<void> {
   await ensureCsrfCookie()
   await api.delete(`/transactions/${id}`)
+}
+
+export async function getDashboardOverview(query: DashboardQuery): Promise<DashboardOverview> {
+  const response = await api.get<{ data: DashboardOverview }>('/dashboard/overview', {
+    params: {
+      period: query.period,
+      from: query.period === 'custom' ? query.from : undefined,
+      to: query.period === 'custom' ? query.to : undefined,
+    },
+  })
+
+  return response.data.data
 }
