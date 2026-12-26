@@ -8,6 +8,10 @@ import type {
   BudgetPayload,
   BudgetQuery,
   Category,
+  SavingsContribution,
+  SavingsContributionPayload,
+  SavingsGoal,
+  SavingsGoalPayload,
   CategoryPayload,
   CategoryType,
   PaginatedResponse,
@@ -175,4 +179,62 @@ export async function updateBudget(id: number, payload: Partial<BudgetPayload>):
 export async function deleteBudget(id: number): Promise<void> {
   await ensureCsrfCookie()
   await api.delete(`/budgets/${id}`)
+}
+
+export async function listSavingsGoals(): Promise<SavingsGoal[]> {
+  const response = await api.get<{ data: SavingsGoal[] }>('/savings-goals')
+  return response.data.data
+}
+
+export async function getSavingsGoal(id: number): Promise<SavingsGoal> {
+  const response = await api.get<{ data: SavingsGoal }>(`/savings-goals/${id}`)
+  return response.data.data
+}
+
+export async function createSavingsGoal(payload: SavingsGoalPayload): Promise<SavingsGoal> {
+  await ensureCsrfCookie()
+  const response = await api.post<{ data: SavingsGoal }>('/savings-goals', payload)
+  return response.data.data
+}
+
+export async function updateSavingsGoal(id: number, payload: SavingsGoalPayload): Promise<SavingsGoal> {
+  await ensureCsrfCookie()
+  const response = await api.put<{ data: SavingsGoal }>(`/savings-goals/${id}`, payload)
+  return response.data.data
+}
+
+export async function deleteSavingsGoal(id: number): Promise<void> {
+  await ensureCsrfCookie()
+  await api.delete(`/savings-goals/${id}`)
+}
+
+export async function reopenSavingsGoal(id: number): Promise<SavingsGoal> {
+  await ensureCsrfCookie()
+  const response = await api.patch<{ data: SavingsGoal }>(`/savings-goals/${id}/reopen`)
+  return response.data.data
+}
+
+export async function addSavingsContribution(
+  goalId: number,
+  payload: SavingsContributionPayload,
+): Promise<{ contribution: SavingsContribution; goal: SavingsGoal }> {
+  await ensureCsrfCookie()
+  const response = await api.post<{ data: SavingsContribution; goal: SavingsGoal }>(
+    `/savings-goals/${goalId}/contributions`,
+    payload,
+  )
+
+  return {
+    contribution: response.data.data,
+    goal: response.data.goal,
+  }
+}
+
+export async function deleteSavingsContribution(goalId: number, contributionId: number): Promise<SavingsGoal> {
+  await ensureCsrfCookie()
+  const response = await api.delete<{ goal: SavingsGoal }>(
+    `/savings-goals/${goalId}/contributions/${contributionId}`,
+  )
+
+  return response.data.goal
 }

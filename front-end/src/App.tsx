@@ -12,6 +12,8 @@ import { CategoriesPage } from '@/pages/CategoriesPage'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { RegisterPage } from '@/pages/RegisterPage'
+import { SavingsGoalDetailPage } from '@/pages/SavingsGoalDetailPage'
+import { SavingsGoalsPage } from '@/pages/SavingsGoalsPage'
 import { TransactionDetailPage } from '@/pages/TransactionDetailPage'
 import { TransactionFormPage } from '@/pages/TransactionFormPage'
 import { TransactionsPage } from '@/pages/TransactionsPage'
@@ -37,6 +39,8 @@ export default function App() {
               <Route path="/accounts/:id/edit" element={<AccountFormPage />} />
               <Route path="/categories" element={<CategoriesPage />} />
               <Route path="/budgets" element={<BudgetsPage />} />
+              <Route path="/savings" element={<SavingsGoalsPage />} />
+              <Route path="/savings/:id" element={<SavingsGoalDetailPage />} />
               <Route path="/transactions" element={<TransactionsPage />} />
               <Route path="/transactions/new" element={<TransactionFormPage />} />
               <Route path="/transactions/:id" element={<TransactionDetailPage />} />

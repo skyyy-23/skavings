@@ -148,3 +148,43 @@ export type BudgetQuery = {
   month?: number
   year?: number
 }
+
+export type SavingsGoalStatus = 'active' | 'completed'
+
+export type SavingsContribution = {
+  id: number
+  savings_goal_id: number
+  amount: string
+  contribution_date: string
+  note: string | null
+  created_at: string
+  updated_at: string
+}
+
+export type SavingsGoal = {
+  id: number
+  name: string
+  description: string | null
+  target_amount: string
+  current_amount: string
+  remaining_amount: string
+  progress_percentage: string
+  target_date: string | null
+  status: SavingsGoalStatus
+  contributions?: SavingsContribution[]
+  created_at: string
+  updated_at: string
+}
+
+export type SavingsGoalPayload = {
+  name: string
+  description?: string | null
+  target_amount: string
+  target_date?: string | null
+}
+
+export type SavingsContributionPayload = {
+  amount: string
+  contribution_date: string
+  note?: string | null
+}

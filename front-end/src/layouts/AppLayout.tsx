@@ -19,7 +19,7 @@ const navItems = [
   { label: 'Categories', to: '/categories', icon: Tags, enabled: true },
   { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight, enabled: true },
   { label: 'Budgets', to: '/budgets', icon: Target, enabled: true },
-  { label: 'Savings', icon: PiggyBank, enabled: false },
+  { label: 'Savings', to: '/savings', icon: PiggyBank, enabled: true },
 ]
 
 export function AppLayout() {

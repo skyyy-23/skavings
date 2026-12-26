@@ -34,17 +34,18 @@ The application currently includes:
 - Accounts, categories, and income or expense transactions
 - Dashboard overview with period filters, charts, account balances, and recent transactions
 - Monthly expense-category budgets with calculated spending and remaining amounts
+- Savings goals with contribution history and progress tracking
 
 The following are out of scope until later milestones:
 
-- Transfers and savings goals
+- Transfers
 - Debt management
 - Notifications
 - AI assistance (`ai-agent/` remains empty)
 
 ## Backend
 
-Laravel 12 is the API framework. Controllers stay thin. The health check lives in `HealthController` and uses Laravel's database connection rather than hardcoded credentials. Account balances are calculated by `AccountBalanceService`. Dashboard totals are aggregated by `DashboardService`. Budget spending is calculated by `BudgetService`. See [finance.md](finance.md), [dashboard.md](dashboard.md), and [budgets.md](budgets.md).
+Laravel 12 is the API framework. Controllers stay thin. The health check lives in `HealthController` and uses Laravel's database connection rather than hardcoded credentials. Account balances are calculated by `AccountBalanceService`. Dashboard totals are aggregated by `DashboardService`. Budget spending is calculated by `BudgetService`. Savings progress is maintained by `SavingsGoalService`. See [finance.md](finance.md), [dashboard.md](dashboard.md), [budgets.md](budgets.md), and [savings.md](savings.md).
 
 ### API versioning
 
@@ -71,6 +72,11 @@ Current endpoints:
 | GET/POST | `/api/v1/budgets` | List or create monthly category budgets |
 | GET | `/api/v1/budgets/overview` | Monthly budget totals and category progress |
 | GET/PUT/DELETE | `/api/v1/budgets/{budget}` | View, update, or delete a budget |
+| GET/POST | `/api/v1/savings-goals` | List or create savings goals |
+| GET/PUT/DELETE | `/api/v1/savings-goals/{goal}` | View, update, or delete a savings goal |
+| PATCH | `/api/v1/savings-goals/{goal}/reopen` | Reopen a completed savings goal |
+| GET/POST | `/api/v1/savings-goals/{goal}/contributions` | List or add contributions |
+| GET/DELETE | `/api/v1/savings-goals/{goal}/contributions/{contribution}` | View or delete a contribution |
 
 ### Authentication
 
@@ -91,7 +97,7 @@ The React app is a Vite + TypeScript SPA.
 - `AuthProvider` restores the session from `GET /api/v1/me`.
 - `AppLayout` provides the authenticated shell: header, navigation, user name, and logout.
 - The home page is the authenticated dashboard. It loads `GET /api/v1/dashboard/overview` and renders summary cards, Recharts visualizations, accounts, recent transactions, and a compact budget summary.
-- Accounts, Categories, Transactions, and Budgets pages handle listing, forms, filters, and archive or delete confirmations.
+- Accounts, Categories, Transactions, Budgets, and Savings pages handle listing, forms, filters, and archive or delete confirmations.
 
 Brand tokens:
 

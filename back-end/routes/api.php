@@ -6,6 +6,8 @@ use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\SavingsContributionController;
+use App\Http\Controllers\SavingsGoalController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
@@ -42,4 +44,15 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/budgets/{budget}', [BudgetController::class, 'show']);
     Route::put('/budgets/{budget}', [BudgetController::class, 'update']);
     Route::delete('/budgets/{budget}', [BudgetController::class, 'destroy']);
+
+    Route::get('/savings-goals', [SavingsGoalController::class, 'index']);
+    Route::post('/savings-goals', [SavingsGoalController::class, 'store']);
+    Route::get('/savings-goals/{savings_goal}', [SavingsGoalController::class, 'show']);
+    Route::put('/savings-goals/{savings_goal}', [SavingsGoalController::class, 'update']);
+    Route::delete('/savings-goals/{savings_goal}', [SavingsGoalController::class, 'destroy']);
+    Route::patch('/savings-goals/{savings_goal}/reopen', [SavingsGoalController::class, 'reopen']);
+    Route::get('/savings-goals/{savings_goal}/contributions', [SavingsContributionController::class, 'index']);
+    Route::post('/savings-goals/{savings_goal}/contributions', [SavingsContributionController::class, 'store']);
+    Route::get('/savings-goals/{savings_goal}/contributions/{savings_contribution}', [SavingsContributionController::class, 'show']);
+    Route::delete('/savings-goals/{savings_goal}/contributions/{savings_contribution}', [SavingsContributionController::class, 'destroy']);
 });
