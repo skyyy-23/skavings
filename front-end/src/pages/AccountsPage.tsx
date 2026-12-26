@@ -101,7 +101,7 @@ export function AccountsPage() {
                   <CardTitle>{account.name}</CardTitle>
                   <CardDescription>{accountTypeLabel(account.type)}</CardDescription>
                 </div>
-                <Badge variant={account.is_active ? 'secondary' : 'outline'}>
+                <Badge variant={account.is_active ? 'success' : 'danger'}>
                   {account.is_active ? 'Active' : 'Archived'}
                 </Badge>
               </div>
@@ -121,7 +121,7 @@ export function AccountsPage() {
                   <Link to={`/accounts/${account.id}/edit`}>Edit</Link>
                 </Button>
                 {account.is_active ? (
-                  <Button variant="destructive" size="sm" onClick={() => setPendingArchive(account)}>
+                  <Button variant="danger" size="sm" onClick={() => setPendingArchive(account)}>
                     Archive
                   </Button>
                 ) : null}

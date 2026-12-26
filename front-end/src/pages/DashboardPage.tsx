@@ -89,8 +89,18 @@ export function DashboardPage() {
               amount={overview.total_balance}
               hint="All-time, including archived accounts"
             />
-            <SummaryCard label="Total Income" amount={overview.total_income} hint="Selected period" />
-            <SummaryCard label="Total Expenses" amount={overview.total_expenses} hint="Selected period" />
+            <SummaryCard
+              label="Total Income"
+              amount={overview.total_income}
+              hint="Selected period"
+              amountClassName="text-brand-accent"
+            />
+            <SummaryCard
+              label="Total Expenses"
+              amount={overview.total_expenses}
+              hint="Selected period"
+              amountClassName="text-destructive"
+            />
             <SummaryCard label="Net Cash Flow" amount={overview.net_cash_flow} hint="Income minus expenses" />
           </section>
 

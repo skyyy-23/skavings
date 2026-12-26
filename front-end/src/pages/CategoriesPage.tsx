@@ -250,7 +250,7 @@ export function CategoriesPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Badge variant={category.is_system ? 'secondary' : 'outline'}>
+                <Badge variant={category.is_system ? 'secondary' : category.is_active ? 'outline' : 'danger'}>
                   {category.is_system ? 'System' : category.is_active ? 'Custom' : 'Archived'}
                 </Badge>
                 {!category.is_system && category.is_active ? (
@@ -258,7 +258,7 @@ export function CategoriesPage() {
                     <Button variant="outline" size="sm" onClick={() => startEdit(category)}>
                       Edit
                     </Button>
-                    <Button variant="destructive" size="sm" onClick={() => setPendingArchive(category)}>
+                    <Button variant="danger" size="sm" onClick={() => setPendingArchive(category)}>
                       Archive
                     </Button>
                   </>

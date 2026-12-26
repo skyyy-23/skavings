@@ -223,7 +223,12 @@ export function TransactionFormPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="amount">Amount</Label>
-              <Input id="amount" inputMode="decimal" {...register('amount')} />
+              <Input
+                id="amount"
+                inputMode="decimal"
+                className={selectedType === 'income' ? 'text-brand-accent' : 'text-destructive'}
+                {...register('amount')}
+              />
               {errors.amount ? <p className="text-sm text-destructive">{errors.amount.message}</p> : null}
             </div>
             <div className="space-y-2">

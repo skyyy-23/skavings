@@ -5,14 +5,15 @@ type SummaryCardProps = {
   label: string
   amount: string
   hint?: string
+  amountClassName?: string
 }
 
-export function SummaryCard({ label, amount, hint }: SummaryCardProps) {
+export function SummaryCard({ label, amount, hint, amountClassName }: SummaryCardProps) {
   return (
     <Card>
       <CardHeader>
         <CardDescription>{label}</CardDescription>
-        <CardTitle className="text-2xl">{formatMoney(amount)}</CardTitle>
+        <CardTitle className={`text-2xl ${amountClassName ?? ''}`}>{formatMoney(amount)}</CardTitle>
         {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
       </CardHeader>
     </Card>

@@ -9,6 +9,10 @@ export function formatMoney(amount: string, currency = 'PHP'): string {
   }).format(Number.isFinite(value) ? value : 0)
 }
 
+export function transactionAmountClass(type: string): string {
+  return type === 'income' ? 'text-brand-accent' : 'text-destructive'
+}
+
 export function accountTypeLabel(type: string): string {
   switch (type) {
     case 'cash':

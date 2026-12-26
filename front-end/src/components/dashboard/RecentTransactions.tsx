@@ -3,7 +3,7 @@ import { EmptyState } from '@/components/PageState'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { formatMoney } from '@/lib/money'
+import { formatMoney, transactionAmountClass } from '@/lib/money'
 import type { Transaction } from '@/types/finance'
 
 type RecentTransactionsProps = {
@@ -41,7 +41,7 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps) {
                       <p className="font-medium text-brand">
                         {transaction.description || transaction.category?.name || 'Transaction'}
                       </p>
-                      <Badge variant={transaction.type === 'income' ? 'secondary' : 'outline'}>
+                      <Badge variant={transaction.type === 'income' ? 'success' : 'danger'}>
                         {transaction.type}
                       </Badge>
                     </div>
@@ -49,7 +49,7 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps) {
                       {transaction.transaction_date} · {transaction.account?.name} · {transaction.category?.name}
                     </p>
                   </div>
-                  <p className={`font-semibold ${transaction.type === 'income' ? 'text-brand-accent' : 'text-brand'}`}>
+                  <p className={`font-semibold ${transactionAmountClass(transaction.type)}`}>
                     {transaction.type === 'income' ? '+' : '-'}
                     {formatMoney(transaction.amount, transaction.account?.currency ?? 'PHP')}
                   </p>

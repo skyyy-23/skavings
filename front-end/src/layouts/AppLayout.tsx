@@ -82,7 +82,7 @@ export function AppLayout() {
                 )
               })}
             </nav>
-            <Button variant="outline" size="sm" onClick={() => void handleLogout()} disabled={isLoggingOut}>
+            <Button variant="danger" size="sm" onClick={() => void handleLogout()} disabled={isLoggingOut}>
               <LogOut className="size-4" />
               {isLoggingOut ? 'Signing out...' : 'Logout'}
             </Button>

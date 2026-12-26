@@ -44,7 +44,7 @@ export function AccountOverview({ accounts }: AccountOverviewProps) {
                     <p className="font-semibold text-brand">
                       {formatMoney(account.current_balance, account.currency)}
                     </p>
-                    <Badge variant={account.is_active ? 'secondary' : 'outline'}>
+                    <Badge variant={account.is_active ? 'success' : 'danger'}>
                       {account.is_active ? 'Active' : 'Archived'}
                     </Badge>
                   </div>
