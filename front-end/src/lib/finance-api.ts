@@ -18,6 +18,10 @@ import type {
   Transaction,
   TransactionFilters,
   TransactionPayload,
+  Transfer,
+  TransferFilters,
+  TransferPayload,
+  TransferSummary,
 } from '@/types/finance'
 
 export async function listAccounts(includeArchived = false): Promise<Account[]> {
@@ -228,6 +232,44 @@ export async function addSavingsContribution(
     contribution: response.data.data,
     goal: response.data.goal,
   }
+}
+
+export async function listTransfers(filters: TransferFilters = {}): Promise<PaginatedResponse<Transfer>> {
+  const response = await api.get<PaginatedResponse<Transfer>>('/transfers', {
+    params: {
+      from_account_id: filters.from_account_id || undefined,
+      to_account_id: filters.to_account_id || undefined,
+      start_date: filters.start_date || undefined,
+      end_date: filters.end_date || undefined,
+      status: filters.status || undefined,
+      search: filters.search || undefined,
+      page: filters.page ?? 1,
+    },
+  })
+
+  return response.data
+}
+
+export async function getTransferSummary(): Promise<TransferSummary> {
+  const response = await api.get<{ data: TransferSummary }>('/transfers/summary')
+  return response.data.data
+}
+
+export async function getTransfer(id: number): Promise<Transfer> {
+  const response = await api.get<{ data: Transfer }>(`/transfers/${id}`)
+  return response.data.data
+}
+
+export async function createTransfer(payload: TransferPayload): Promise<Transfer> {
+  await ensureCsrfCookie()
+  const response = await api.post<{ data: Transfer }>('/transfers', payload)
+  return response.data.data
+}
+
+export async function reverseTransfer(id: number): Promise<Transfer> {
+  await ensureCsrfCookie()
+  const response = await api.post<{ data: Transfer }>(`/transfers/${id}/reverse`)
+  return response.data.data
 }
 
 export async function deleteSavingsContribution(goalId: number, contributionId: number): Promise<SavingsGoal> {

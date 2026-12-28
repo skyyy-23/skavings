@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { deleteTransaction, getTransaction } from '@/lib/finance-api'
 import { getApiErrorMessage } from '@/lib/auth-errors'
-import { formatMoney, transactionAmountClass } from '@/lib/money'
+import { formatMoney, isCreditTransaction, transactionAmountClass, transactionLabel } from '@/lib/money'
 import type { Transaction } from '@/types/finance'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { ErrorState, LoadingState } from '@/components/PageState'
@@ -64,19 +64,27 @@ export function TransactionDetailPage() {
             <h1 className="text-2xl font-semibold tracking-tight text-brand">
               {transaction.description || 'Transaction'}
             </h1>
-            <Badge variant={transaction.type === 'income' ? 'success' : 'danger'}>
-              {transaction.type}
+            <Badge variant={isCreditTransaction(transaction.type) ? 'success' : 'danger'}>
+              {transactionLabel(transaction.type)}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">{transaction.transaction_date}</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" asChild>
-            <Link to={`/transactions/${transaction.id}/edit`}>Edit</Link>
-          </Button>
-          <Button variant="destructive" onClick={() => setConfirmOpen(true)}>
-            Delete
-          </Button>
+          {transaction.transfer_id ? (
+            <Button variant="outline" asChild>
+              <Link to={`/transfers/${transaction.transfer_id}`}>View transfer</Link>
+            </Button>
+          ) : (
+            <>
+              <Button variant="outline" asChild>
+                <Link to={`/transactions/${transaction.id}/edit`}>Edit</Link>
+              </Button>
+              <Button variant="destructive" onClick={() => setConfirmOpen(true)}>
+                Delete
+              </Button>
+            </>
+          )}
         </div>
       </div>
 
@@ -98,7 +106,7 @@ export function TransactionDetailPage() {
         <Card>
           <CardHeader>
             <CardDescription>Category</CardDescription>
-            <CardTitle>{transaction.category?.name ?? 'Unknown category'}</CardTitle>
+            <CardTitle>{transaction.category?.name ?? (transaction.transfer_id ? 'Transfer' : 'Unknown category')}</CardTitle>
           </CardHeader>
         </Card>
       </div>

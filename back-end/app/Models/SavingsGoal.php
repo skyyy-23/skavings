@@ -47,6 +47,11 @@ class SavingsGoal extends Model
         return $this->hasMany(SavingsContribution::class);
     }
 
+    public function transfers(): HasMany
+    {
+        return $this->hasMany(Transfer::class);
+    }
+
     public function resolveRouteBinding($value, $field = null)
     {
         return $this->where('user_id', auth()->id())

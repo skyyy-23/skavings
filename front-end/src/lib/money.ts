@@ -43,8 +43,27 @@ function toCents(amount: string): number {
   return negative ? -cents : cents
 }
 
+export function isCreditTransaction(type: string): boolean {
+  return type === 'income' || type === 'transfer_in'
+}
+
+export function transactionLabel(type: string): string {
+  switch (type) {
+    case 'income':
+      return 'Income'
+    case 'expense':
+      return 'Expense'
+    case 'transfer_in':
+      return 'Transfer in'
+    case 'transfer_out':
+      return 'Transfer out'
+    default:
+      return type
+  }
+}
+
 export function transactionAmountClass(type: string): string {
-  return type === 'income' ? 'text-brand-accent' : 'text-destructive'
+  return isCreditTransaction(type) ? 'text-brand-accent' : 'text-destructive'
 }
 
 export function accountTypeLabel(type: string): string {

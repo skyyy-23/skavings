@@ -166,7 +166,7 @@ export function SavingsGoalsPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-brand">Savings goals</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Track money you set aside toward a target. Savings goals do not move account balances.
+          Track money you set aside toward a target. Standalone contributions do not move account balances. A linked transfer can fund a goal.
         </p>
       </div>
 

@@ -29,12 +29,18 @@ class SavingsContribution extends Model
         return [
             'amount' => 'decimal:2',
             'contribution_date' => 'date',
+            'reversed_at' => 'datetime',
         ];
     }
 
     public function goal(): BelongsTo
     {
         return $this->belongsTo(SavingsGoal::class, 'savings_goal_id');
+    }
+
+    public function transfer(): BelongsTo
+    {
+        return $this->belongsTo(Transfer::class);
     }
 
     public function resolveRouteBinding($value, $field = null)

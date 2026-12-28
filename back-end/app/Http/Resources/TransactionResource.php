@@ -16,6 +16,8 @@ class TransactionResource extends JsonResource
             'id' => $this->id,
             'account_id' => $this->account_id,
             'category_id' => $this->category_id,
+            'transfer_id' => $this->transfer_id,
+            'is_reversal' => (bool) $this->is_reversal,
             'type' => $this->type,
             'amount' => $this->amount,
             'description' => $this->description,
@@ -27,7 +29,7 @@ class TransactionResource extends JsonResource
                 'currency' => $this->account->currency,
                 'is_active' => $this->account->is_active,
             ]),
-            'category' => $this->whenLoaded('category', fn () => [
+            'category' => $this->whenLoaded('category', fn () => $this->category ? [
                 'id' => $this->category->id,
                 'name' => $this->category->name,
                 'type' => $this->category->type,
@@ -35,7 +37,7 @@ class TransactionResource extends JsonResource
                 'color' => $this->category->color,
                 'is_active' => $this->category->is_active,
                 'is_system' => $this->category->user_id === null,
-            ]),
+            ] : null),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

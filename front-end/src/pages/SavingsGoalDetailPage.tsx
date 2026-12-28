@@ -288,12 +288,20 @@ export function SavingsGoalDetailPage() {
                     <p className="text-xs text-muted-foreground">
                       {formatDate(contribution.contribution_date)}
                       {contribution.note ? ` · ${contribution.note}` : ''}
+                      {contribution.transfer_id ? ' · Linked transfer' : ''}
+                      {contribution.reversed_at ? ' · Reversed' : ''}
                     </p>
                     <p className="text-xs text-muted-foreground">Recorded {formatDate(contribution.created_at.slice(0, 10))}</p>
                   </div>
-                  <Button variant="danger" size="sm" onClick={() => setPendingDeleteContribution(contribution)}>
-                    Delete
-                  </Button>
+                  {contribution.transfer_id ? (
+                    <Button variant="outline" size="sm" asChild>
+                      <Link to={`/transfers/${contribution.transfer_id}`}>View transfer</Link>
+                    </Button>
+                  ) : (
+                    <Button variant="danger" size="sm" onClick={() => setPendingDeleteContribution(contribution)}>
+                      Delete
+                    </Button>
+                  )}
                 </li>
               ))}
             </ul>

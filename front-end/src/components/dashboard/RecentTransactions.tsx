@@ -3,7 +3,7 @@ import { EmptyState } from '@/components/PageState'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { formatMoney, transactionAmountClass } from '@/lib/money'
+import { formatMoney, isCreditTransaction, transactionAmountClass, transactionLabel } from '@/lib/money'
 import type { Transaction } from '@/types/finance'
 
 type RecentTransactionsProps = {
@@ -41,16 +41,16 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps) {
                       <p className="font-medium text-brand">
                         {transaction.description || transaction.category?.name || 'Transaction'}
                       </p>
-                      <Badge variant={transaction.type === 'income' ? 'success' : 'danger'}>
-                        {transaction.type}
+                      <Badge variant={isCreditTransaction(transaction.type) ? 'success' : 'danger'}>
+                        {transactionLabel(transaction.type)}
                       </Badge>
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {transaction.transaction_date} · {transaction.account?.name} · {transaction.category?.name}
+                      {transaction.transaction_date} · {transaction.account?.name} · {transaction.category?.name ?? 'Transfer'}
                     </p>
                   </div>
                   <p className={`font-semibold ${transactionAmountClass(transaction.type)}`}>
-                    {transaction.type === 'income' ? '+' : '-'}
+                    {isCreditTransaction(transaction.type) ? '+' : '-'}
                     {formatMoney(transaction.amount, transaction.account?.currency ?? 'PHP')}
                   </p>
                 </Link>

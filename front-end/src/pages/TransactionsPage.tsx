@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Plus } from 'lucide-react'
 import { listAccounts, listCategories, listTransactions } from '@/lib/finance-api'
 import { getApiErrorMessage } from '@/lib/auth-errors'
-import { formatMoney, transactionAmountClass } from '@/lib/money'
+import { formatMoney, isCreditTransaction, transactionAmountClass, transactionLabel } from '@/lib/money'
 import type { Account, Category, Transaction, TransactionFilters } from '@/types/finance'
 import { EmptyState, ErrorState, LoadingState } from '@/components/PageState'
 import { Badge } from '@/components/ui/badge'
@@ -34,7 +34,13 @@ export function TransactionsPage() {
     const sortParam = searchParams.get('sort')
 
     return {
-      type: typeParam === 'income' || typeParam === 'expense' ? typeParam : '',
+      type:
+        typeParam === 'income' ||
+        typeParam === 'expense' ||
+        typeParam === 'transfer_in' ||
+        typeParam === 'transfer_out'
+          ? typeParam
+          : '',
       account_id: searchParams.get('account_id') ?? '',
       category_id: searchParams.get('category_id') ?? '',
       date_from: searchParams.get('date_from') ?? '',
@@ -85,7 +91,7 @@ export function TransactionsPage() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-brand">Transactions</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Record income and expenses, then filter by account, category, date, or description.
+            Record income and expenses, then filter by account, category, date, or description. Transfers appear here as ledger entries.
           </p>
         </div>
         <Button asChild>
@@ -111,6 +117,8 @@ export function TransactionsPage() {
                 <SelectItem value="all">All types</SelectItem>
                 <SelectItem value="income">Income</SelectItem>
                 <SelectItem value="expense">Expense</SelectItem>
+                <SelectItem value="transfer_out">Transfer out</SelectItem>
+                <SelectItem value="transfer_in">Transfer in</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -212,17 +220,17 @@ export function TransactionsPage() {
                   <p className="font-medium text-brand">
                     {transaction.description || transaction.category?.name || 'Transaction'}
                   </p>
-                  <Badge variant={transaction.type === 'income' ? 'success' : 'danger'}>
-                    {transaction.type}
+                  <Badge variant={isCreditTransaction(transaction.type) ? 'success' : 'danger'}>
+                    {transactionLabel(transaction.type)}
                   </Badge>
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {transaction.transaction_date} · {transaction.account?.name} · {transaction.category?.name}
+                  {transaction.transaction_date} · {transaction.account?.name} · {transaction.category?.name ?? 'Transfer'}
                 </p>
               </div>
               <div className="flex items-center gap-3">
                 <p className={`font-semibold ${transactionAmountClass(transaction.type)}`}>
-                  {transaction.type === 'income' ? '+' : '-'}
+                  {isCreditTransaction(transaction.type) ? '+' : '-'}
                   {formatMoney(transaction.amount, transaction.account?.currency ?? 'PHP')}
                 </p>
                 <Button variant="outline" size="sm" asChild>

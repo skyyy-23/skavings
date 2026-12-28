@@ -66,9 +66,28 @@ export const savingsContributionSchema = z.object({
   note: z.string().max(255).optional(),
 })
 
+export const transferSchema = z
+  .object({
+    from_account_id: z.string().min(1, 'Select a source account.'),
+    to_account_id: z.string().min(1, 'Select a destination account.'),
+    amount: z
+      .string()
+      .min(1, 'Amount is required.')
+      .regex(positiveMoneyPattern, 'Enter an amount greater than zero.')
+      .refine((value) => Number.parseFloat(value) > 0, 'Amount must be greater than zero.'),
+    transfer_date: z.string().min(1, 'Date is required.'),
+    description: z.string().max(1000).optional(),
+    savings_goal_id: z.string().optional(),
+  })
+  .refine((values) => values.from_account_id !== values.to_account_id, {
+    message: 'Source and destination accounts must be different.',
+    path: ['to_account_id'],
+  })
+
 export type AccountFormValues = z.infer<typeof accountSchema>
 export type CategoryFormValues = z.infer<typeof categorySchema>
 export type TransactionFormValues = z.infer<typeof transactionSchema>
 export type BudgetFormValues = z.infer<typeof budgetSchema>
 export type SavingsGoalFormValues = z.infer<typeof savingsGoalSchema>
 export type SavingsContributionFormValues = z.infer<typeof savingsContributionSchema>
+export type TransferFormValues = z.infer<typeof transferSchema>

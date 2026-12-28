@@ -91,6 +91,12 @@ class SavingsGoalService
     {
         DB::transaction(function () use ($goal): void {
             $locked = $this->lockGoal($goal->id, $goal->user_id);
+            if ($locked->contributions()->whereNotNull('transfer_id')->exists()) {
+                throw ValidationException::withMessages([
+                    'goal' => ['This goal has transfer-linked contributions. Reverse those transfers before deleting the goal.'],
+                ]);
+            }
+
             $locked->contributions()->delete();
             $locked->delete();
         });
@@ -145,6 +151,56 @@ class SavingsGoalService
         });
     }
 
+    /**
+     * @param  array{amount: mixed, contribution_date: string, note?: string|null, transfer_id: int}  $data
+     */
+    public function addTransferContribution(SavingsGoal $goal, array $data): SavingsContribution
+    {
+        $locked = $this->lockGoal($goal->id, $goal->user_id);
+        $current = $this->recalculateCurrentAmount($locked);
+        $target = $this->balances->money($locked->target_amount);
+        $amount = $this->balances->money($data['amount']);
+        $remaining = bcsub($target, $current, 2);
+
+        if ($locked->status === 'completed' || bccomp($remaining, '0.00', 2) <= 0) {
+            throw ValidationException::withMessages([
+                'savings_goal_id' => ['Completed goals cannot receive additional contributions until they are reopened.'],
+            ]);
+        }
+
+        if (bccomp($amount, $remaining, 2) > 0) {
+            throw ValidationException::withMessages([
+                'amount' => ['Contribution cannot exceed the remaining target amount.'],
+            ]);
+        }
+
+        $contribution = new SavingsContribution([
+            'amount' => $amount,
+            'contribution_date' => $data['contribution_date'],
+            'note' => $data['note'] ?? null,
+        ]);
+        $contribution->savings_goal_id = $locked->id;
+        $contribution->transfer_id = $data['transfer_id'];
+        $contribution->save();
+
+        $this->syncGoalTotals($locked);
+
+        return $contribution->refresh();
+    }
+
+    public function reverseTransferContribution(SavingsGoal $goal, SavingsContribution $contribution): void
+    {
+        $locked = $this->lockGoal($goal->id, $goal->user_id);
+
+        if ($contribution->reversed_at !== null) {
+            return;
+        }
+
+        $contribution->reversed_at = now();
+        $contribution->save();
+        $this->syncGoalTotals($locked, reopenIfBelowTarget: true);
+    }
+
     public function deleteContribution(SavingsGoal $goal, SavingsContribution $contribution): SavingsGoal
     {
         return DB::transaction(function () use ($goal, $contribution): SavingsGoal {
@@ -152,6 +208,12 @@ class SavingsGoalService
 
             if ($contribution->savings_goal_id !== $locked->id) {
                 abort(404);
+            }
+
+            if ($contribution->transfer_id !== null) {
+                throw ValidationException::withMessages([
+                    'contribution' => ['This contribution came from a transfer. Reverse the transfer instead of deleting it.'],
+                ]);
             }
 
             $contribution->delete();
@@ -212,7 +274,7 @@ class SavingsGoalService
 
     private function recalculateCurrentAmount(SavingsGoal $goal): string
     {
-        $total = $goal->contributions()->toBase()->sum('amount');
+        $total = $goal->contributions()->whereNull('reversed_at')->toBase()->sum('amount');
 
         return $this->balances->money($total);
     }

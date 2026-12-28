@@ -2,7 +2,7 @@
 
 Phase 5 adds monthly spending budgets for expense categories. Allocated limits are stored. Spent, remaining, and percentage used are calculated from existing expense transactions.
 
-Budget rollover, notifications, forecasting, and AI recommendations remain out of scope. Savings goals are documented in [savings.md](savings.md).
+Budget rollover, notifications, forecasting, and AI recommendations remain out of scope. Savings goals are documented in [savings.md](savings.md). Transfers are documented in [transfers.md](transfers.md) and are excluded from budget spending.
 
 ## Storage
 

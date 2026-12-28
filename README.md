@@ -1,6 +1,6 @@
 # Skavings
 
-Skavings is a personal finance management application. The current milestone includes the project foundation, cookie-based authentication, core financial management, a dashboard overview, monthly budget management, and savings goals.
+Skavings is a personal finance management application. The current milestone includes the project foundation, cookie-based authentication, core financial management, a dashboard overview, monthly budget management, savings goals, and internal transfers.
 
 Notifications, debt management, and AI assistance are planned for later milestones.
 
@@ -19,7 +19,7 @@ The backend and frontend are separate applications that share one Git repository
 
 ## Stack
 
-**Backend:** Laravel 12, PHP 8.2, MariaDB/MySQL, Laravel Sanctum SPA authentication, REST API under `/api/v1`, accounts, categories, transactions, budgets, and savings goals
+**Backend:** Laravel 12, PHP 8.2, MariaDB/MySQL, Laravel Sanctum SPA authentication, REST API under `/api/v1`, accounts, categories, transactions, budgets, savings goals, and transfers
 
 **Frontend:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router, Axios, React Hook Form, Zod, Lucide React, Recharts
 
@@ -71,9 +71,10 @@ Use `localhost` for both apps so Sanctum session cookies are shared across ports
 - [Dashboard](docs/dashboard.md)
 - [Budgets](docs/budgets.md)
 - [Savings goals](docs/savings.md)
+- [Transfers](docs/transfers.md)
 - [Backend setup](docs/backend-setup.md)
 - [Frontend setup](docs/frontend-setup.md)
 
 ## Current scope
 
-Phase 6 delivers savings goals. Transfers and later product features are intentionally not implemented yet.
+Phase 7 delivers internal transfers. External bank or wallet integrations and later product features are intentionally not implemented yet.

@@ -1,13 +1,13 @@
 # Core financial management
 
-Phase 3 adds accounts, categories, and income or expense transactions. Phase 4 adds the dashboard overview documented in [dashboard.md](dashboard.md). Phase 5 adds monthly budgets documented in [budgets.md](budgets.md). Phase 6 adds savings goals documented in [savings.md](savings.md). Transfers, debt, notifications, and AI remain out of scope.
+Phase 3 adds accounts, categories, and income or expense transactions. Phase 4 adds the dashboard overview documented in [dashboard.md](dashboard.md). Phase 5 adds monthly budgets documented in [budgets.md](budgets.md). Phase 6 adds savings goals documented in [savings.md](savings.md). Phase 7 adds internal transfers documented in [transfers.md](transfers.md). Debt, notifications, and AI remain out of scope.
 
 ## Balance rule
 
 Current balance is calculated. It is never stored as an editable source of truth.
 
 ```
-Current Balance = Opening Balance + Total Income - Total Expenses
+Current Balance = Opening Balance + Total Income + Transfer In - Total Expenses - Transfer Out
 ```
 
 `AccountBalanceService` performs this calculation with decimal arithmetic. Negative balances are allowed. Amounts must still be greater than zero.

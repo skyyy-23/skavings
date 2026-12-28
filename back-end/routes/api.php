@@ -9,6 +9,7 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\SavingsContributionController;
 use App\Http\Controllers\SavingsGoalController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\TransferController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class);
@@ -55,4 +56,10 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/savings-goals/{savings_goal}/contributions', [SavingsContributionController::class, 'store']);
     Route::get('/savings-goals/{savings_goal}/contributions/{savings_contribution}', [SavingsContributionController::class, 'show']);
     Route::delete('/savings-goals/{savings_goal}/contributions/{savings_contribution}', [SavingsContributionController::class, 'destroy']);
+
+    Route::get('/transfers/summary', [TransferController::class, 'summary']);
+    Route::get('/transfers', [TransferController::class, 'index']);
+    Route::post('/transfers', [TransferController::class, 'store']);
+    Route::get('/transfers/{transfer}', [TransferController::class, 'show']);
+    Route::post('/transfers/{transfer}/reverse', [TransferController::class, 'reverse']);
 });

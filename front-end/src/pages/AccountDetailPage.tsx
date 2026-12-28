@@ -73,6 +73,9 @@ export function AccountDetailPage() {
           <Button variant="outline" asChild>
             <Link to={`/transactions?account_id=${account.id}`}>View transactions</Link>
           </Button>
+          <Button variant="outline" asChild>
+            <Link to={`/transfers?from_account_id=${account.id}`}>View transfers</Link>
+          </Button>
           {account.is_active ? (
             <Button variant="danger" onClick={() => setConfirmOpen(true)}>
               Archive

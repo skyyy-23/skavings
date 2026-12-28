@@ -2,7 +2,7 @@
 
 Phase 4 adds an authenticated dashboard. Totals, charts, account balances, and recent transactions come from the API. The frontend does not calculate authoritative financial figures.
 
-The dashboard also shows a compact current-month budget summary. Savings goals, debt, transfers, notifications, forecasting, and AI insights remain out of scope.
+The dashboard also shows a compact current-month budget summary. Account balances include transfer ledger entries. Income, expense, and cash-flow totals ignore transfers. Debt, notifications, forecasting, and AI insights remain out of scope.
 
 ## Endpoint
 

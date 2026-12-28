@@ -61,7 +61,7 @@ class TransactionController extends Controller
     {
         $this->authorize('view', $transaction);
 
-        return new TransactionResource($transaction->load(['account', 'category']));
+        return new TransactionResource($transaction->load(['account', 'category', 'transfer']));
     }
 
     public function update(UpdateTransactionRequest $request, Transaction $transaction): TransactionResource

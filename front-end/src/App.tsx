@@ -17,6 +17,9 @@ import { SavingsGoalsPage } from '@/pages/SavingsGoalsPage'
 import { TransactionDetailPage } from '@/pages/TransactionDetailPage'
 import { TransactionFormPage } from '@/pages/TransactionFormPage'
 import { TransactionsPage } from '@/pages/TransactionsPage'
+import { TransferDetailPage } from '@/pages/TransferDetailPage'
+import { TransferFormPage } from '@/pages/TransferFormPage'
+import { TransfersPage } from '@/pages/TransfersPage'
 
 export default function App() {
   return (
@@ -41,6 +44,9 @@ export default function App() {
               <Route path="/budgets" element={<BudgetsPage />} />
               <Route path="/savings" element={<SavingsGoalsPage />} />
               <Route path="/savings/:id" element={<SavingsGoalDetailPage />} />
+              <Route path="/transfers" element={<TransfersPage />} />
+              <Route path="/transfers/new" element={<TransferFormPage />} />
+              <Route path="/transfers/:id" element={<TransferDetailPage />} />
               <Route path="/transactions" element={<TransactionsPage />} />
               <Route path="/transactions/new" element={<TransactionFormPage />} />
               <Route path="/transactions/:id" element={<TransactionDetailPage />} />

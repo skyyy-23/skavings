@@ -19,7 +19,7 @@ class IndexTransactionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'type' => ['sometimes', 'string', Rule::in(Transaction::TYPES)],
+            'type' => ['sometimes', 'string', Rule::in(Transaction::ALL_TYPES)],
             'account_id' => ['sometimes', 'integer'],
             'category_id' => ['sometimes', 'integer'],
             'date_from' => ['sometimes', 'date'],

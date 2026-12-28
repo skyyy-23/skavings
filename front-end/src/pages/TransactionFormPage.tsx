@@ -73,10 +73,14 @@ export function TransactionFormPage() {
 
         if (id) {
           const transaction = await getTransaction(Number(id))
+          if (transaction.transfer_id) {
+            navigate(`/transfers/${transaction.transfer_id}`, { replace: true })
+            return
+          }
           reset({
-            type: transaction.type,
+            type: transaction.type === 'income' ? 'income' : 'expense',
             account_id: String(transaction.account_id),
-            category_id: String(transaction.category_id),
+            category_id: String(transaction.category_id ?? ''),
             amount: transaction.amount,
             description: transaction.description ?? '',
             transaction_date: transaction.transaction_date,

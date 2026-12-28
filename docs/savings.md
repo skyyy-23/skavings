@@ -1,6 +1,6 @@
 # Savings goals
 
-Phase 6 adds independent savings goals. Goals track money set aside toward a target. They do not deduct from accounts or change budget calculations. Account transfers will be considered in a later phase.
+Phase 6 adds savings goals. Standalone contributions still track money set aside toward a target and do not move account balances. Phase 7 can optionally link a transfer to a goal; that transfer moves account balances and records one matching contribution.
 
 ## Storage
 

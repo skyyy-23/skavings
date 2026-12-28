@@ -21,8 +21,8 @@ class TransactionService
         $perPage = min(max((int) ($filters['per_page'] ?? 15), 1), 50);
 
         return Transaction::query()
-            ->with(['account', 'category'])
             ->where('user_id', $user->id)
+            ->with(['account', 'category', 'transfer'])
             ->when($filters['type'] ?? null, fn ($query, $type) => $query->where('type', $type))
             ->when($filters['account_id'] ?? null, fn ($query, $accountId) => $query->where('account_id', $accountId))
             ->when($filters['category_id'] ?? null, fn ($query, $categoryId) => $query->where('category_id', $categoryId))
@@ -63,6 +63,7 @@ class TransactionService
     public function update(Transaction $transaction, array $data): Transaction
     {
         return DB::transaction(function () use ($transaction, $data): Transaction {
+            $this->assertMutable($transaction);
             $user = $transaction->user;
             $accountId = (int) ($data['account_id'] ?? $transaction->account_id);
             $categoryId = (int) ($data['category_id'] ?? $transaction->category_id);
@@ -91,9 +92,19 @@ class TransactionService
     public function delete(Transaction $transaction): void
     {
         DB::transaction(function () use ($transaction): void {
+            $this->assertMutable($transaction);
             $this->lockOwnedAccount($transaction->user, $transaction->account_id);
             $transaction->delete();
         });
+    }
+
+    private function assertMutable(Transaction $transaction): void
+    {
+        if ($transaction->isTransferEntry()) {
+            throw ValidationException::withMessages([
+                'transaction' => ['Transfer ledger entries cannot be edited or deleted. Reverse the transfer instead.'],
+            ]);
+        }
     }
 
     private function lockOwnedAccount(User $user, int $accountId): Account

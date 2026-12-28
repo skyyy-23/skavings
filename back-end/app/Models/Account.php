@@ -48,6 +48,16 @@ class Account extends Model
         return $this->hasMany(Transaction::class);
     }
 
+    public function outgoingTransfers(): HasMany
+    {
+        return $this->hasMany(Transfer::class, 'from_account_id');
+    }
+
+    public function incomingTransfers(): HasMany
+    {
+        return $this->hasMany(Transfer::class, 'to_account_id');
+    }
+
     public function resolveRouteBinding($value, $field = null)
     {
         return $this->where('user_id', auth()->id())

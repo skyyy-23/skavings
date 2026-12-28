@@ -14,6 +14,10 @@ class Transaction extends Model
 
     public const TYPES = ['income', 'expense'];
 
+    public const TRANSFER_TYPES = ['transfer_in', 'transfer_out'];
+
+    public const ALL_TYPES = ['income', 'expense', 'transfer_in', 'transfer_out'];
+
     /**
      * @var list<string>
      */
@@ -34,6 +38,7 @@ class Transaction extends Model
         return [
             'amount' => 'decimal:2',
             'transaction_date' => 'date',
+            'is_reversal' => 'boolean',
         ];
     }
 
@@ -50,6 +55,16 @@ class Transaction extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function transfer(): BelongsTo
+    {
+        return $this->belongsTo(Transfer::class);
+    }
+
+    public function isTransferEntry(): bool
+    {
+        return $this->transfer_id !== null;
     }
 
     public function resolveRouteBinding($value, $field = null)

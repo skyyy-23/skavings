@@ -24,6 +24,8 @@ class AccountController extends Controller
             ->when(! $request->boolean('include_archived'), fn ($query) => $query->where('is_active', true))
             ->withSum(['transactions as income_total' => fn ($query) => $query->where('type', 'income')], 'amount')
             ->withSum(['transactions as expense_total' => fn ($query) => $query->where('type', 'expense')], 'amount')
+            ->withSum(['transactions as transfer_in_total' => fn ($query) => $query->where('type', 'transfer_in')], 'amount')
+            ->withSum(['transactions as transfer_out_total' => fn ($query) => $query->where('type', 'transfer_out')], 'amount')
             ->orderByDesc('is_active')
             ->orderBy('name')
             ->get();

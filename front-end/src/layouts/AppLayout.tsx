@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   ArrowLeftRight,
+  ArrowRightLeft,
   LayoutDashboard,
   LogOut,
   PiggyBank,
@@ -20,6 +21,7 @@ const navItems = [
   { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight, enabled: true },
   { label: 'Budgets', to: '/budgets', icon: Target, enabled: true },
   { label: 'Savings', to: '/savings', icon: PiggyBank, enabled: true },
+  { label: 'Transfers', to: '/transfers', icon: ArrowRightLeft, enabled: true },
 ]
 
 export function AppLayout() {
