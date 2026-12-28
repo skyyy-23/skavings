@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { BrandLoader } from '@/components/BrandLoader'
 import { BudgetProgress } from '@/components/budgets/BudgetProgress'
 import { EmptyState, ErrorState } from '@/components/PageState'
 import { Button } from '@/components/ui/button'
@@ -57,7 +58,9 @@ export function DashboardBudgetOverview() {
         </Button>
       </CardHeader>
       <CardContent className="space-y-4">
-        {loading ? <p className="text-sm text-muted-foreground">Loading budget summary...</p> : null}
+        {loading ? (
+          <BrandLoader size="sm" label="Loading budget summary" className="py-6" />
+        ) : null}
         {error ? <ErrorState title="Budgets unavailable" description={error} /> : null}
         {!loading && !error && overview && overview.budgets.length === 0 ? (
           <EmptyState

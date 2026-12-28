@@ -4,12 +4,10 @@ import { CashFlowChart } from '@/components/dashboard/CashFlowChart'
 import { DashboardBudgetOverview } from '@/components/dashboard/DashboardBudgetOverview'
 import { DashboardDateFilter } from '@/components/dashboard/DashboardDateFilter'
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader'
-import { DashboardSkeleton } from '@/components/dashboard/DashboardSkeleton'
 import { ExpenseBreakdownChart } from '@/components/dashboard/ExpenseBreakdownChart'
 import { RecentTransactions } from '@/components/dashboard/RecentTransactions'
 import { SummaryCard } from '@/components/dashboard/SummaryCard'
-import { EmptyState, ErrorState } from '@/components/PageState'
-import { HealthStatusCard } from '@/components/HealthStatusCard'
+import { EmptyState, ErrorState, LoadingState } from '@/components/PageState'
 import { useAuth } from '@/context/AuthContext'
 import { getApiErrorMessage } from '@/lib/auth-errors'
 import { getDashboardOverview } from '@/lib/finance-api'
@@ -79,7 +77,9 @@ export function DashboardPage() {
         />
       ) : null}
 
-      {shouldFetch && loading ? <DashboardSkeleton /> : null}
+      {shouldFetch && loading ? (
+        <LoadingState title="Loading dashboard" description="Fetching your financial overview." />
+      ) : null}
       {shouldFetch && !loading && error ? <ErrorState title="Dashboard unavailable" description={error} /> : null}
 
       {shouldFetch && !loading && !error && overview ? (
@@ -118,8 +118,6 @@ export function DashboardPage() {
           </section>
         </>
       ) : null}
-
-      <HealthStatusCard />
     </div>
   )
 }
